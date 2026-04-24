@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Family Expense Track - UAE</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Family Expense Track</h1>
+      <p class="subtitle">Complete all-in-one family expense tracker for every UAE emirate, with full household expense areas</p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Add Expense</h2>
+        <form id="expenseForm" class="grid-form">
+          <label>
+            Date *
+            <input type="date" name="date" required />
+          </label>
+
+          <label>
+            Emirate *
+            <select name="emirate" required>
+              <option value="">Select emirate</option>
+              <option>Abu Dhabi</option>
+              <option>Dubai</option>
+              <option>Sharjah</option>
+              <option>Ajman</option>
+              <option>Umm Al Quwain</option>
+              <option>Ras Al Khaimah</option>
+              <option>Fujairah</option>
+            </select>
+          </label>
+
+          <label>
+            Family Member *
+            <select name="member" required>
+              <option value="">Select member</option>
+              <option>Father</option>
+              <option>Mother</option>
+              <option>Child 1</option>
+              <option>Child 2</option>
+              <option>Domestic Help</option>
+              <option>Shared</option>
+            </select>
+          </label>
+
+          <label>
+            Expense Area *
+            <select name="area" required>
+              <option value="">Select area</option>
+              <option>Housing</option>
+              <option>Utilities & Telecom</option>
+              <option>Education</option>
+              <option>Transportation</option>
+              <option>Food & Groceries</option>
+              <option>Healthcare</option>
+              <option>Government & Documentation</option>
+              <option>Insurance & Finance</option>
+              <option>Childcare & Domestic Help</option>
+              <option>Lifestyle & Personal</option>
+              <option>Entertainment & Travel</option>
+              <option>Savings & Investments</option>
+              <option>Gifts & Charity</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <label>
+            Category *
+            <select name="category" required>
+              <option value="">Select category</option>
+              <option>Rent</option>
+              <option>Service Charges</option>
+              <option>Home Maintenance</option>
+              <option>Furniture & Appliances</option>
+              <option>Utilities (Electricity/Water/Gas)</option>
+              <option>Cooling (Empower/Chiller)</option>
+              <option>Internet & Mobile</option>
+              <option>TV/Streaming Subscriptions</option>
+              <option>Groceries</option>
+              <option>Household Supplies</option>
+              <option>Baby Essentials</option>
+              <option>School Fees</option>
+              <option>Tuition / Coaching</option>
+              <option>School Transport</option>
+              <option>Transport & Fuel</option>
+              <option>Tolls & Parking (Salik/Darb/Mawaqif)</option>
+              <option>Vehicle Service & Repairs</option>
+              <option>Taxi / Ride-hailing</option>
+              <option>Public Transport</option>
+              <option>Healthcare & Insurance</option>
+              <option>Medicines & Pharmacy</option>
+              <option>Dental & Vision</option>
+              <option>Dining Out</option>
+              <option>Entertainment</option>
+              <option>Domestic Help Salary</option>
+              <option>Visa / Emirates ID</option>
+              <option>Bank Charges & Fees</option>
+              <option>Loan / EMI Payments</option>
+              <option>Life Insurance</option>
+              <option>Zakat / Sadaqah / Charity</option>
+              <option>Travel</option>
+              <option>Shopping</option>
+              <option>Gym / Sports</option>
+              <option>Personal Care</option>
+              <option>Savings Transfer</option>
+              <option>Emergency Expense</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <label>
+            Amount (AED) *
+            <input type="number" name="amount" min="0" step="0.01" required placeholder="0.00" />
+          </label>
+
+          <label>
+            Payment Method *
+            <select name="paymentMethod" required>
+              <option value="">Select method</option>
+              <option>Cash</option>
+              <option>Credit Card</option>
+              <option>Debit Card</option>
+              <option>Bank Transfer</option>
+              <option>Apple Pay</option>
+              <option>Other Wallet</option>
+            </select>
+          </label>
+
+          <label>
+            Merchant / Place
+            <input type="text" name="merchant" placeholder="Carrefour, RTA, School name..." />
+          </label>
+
+          <label>
+            VAT Included?
+            <select name="vatIncluded">
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </label>
+
+          <label>
+            Is Recurring?
+            <select name="recurring">
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+            </select>
+          </label>
+
+          <label class="full-width">
+            Notes
+            <textarea name="notes" rows="2" placeholder="Optional details"></textarea>
+          </label>
+
+          <button type="submit" class="btn-primary">Save Expense</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Monthly Budget Setup (AED)</h2>
+        <form id="budgetForm" class="inline-form">
+          <input type="month" name="month" required />
+          <input type="number" name="budget" min="0" step="0.01" placeholder="Set monthly budget" required />
+          <button type="submit">Save Budget</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Insights</h2>
+        <div class="cards" id="summaryCards"></div>
+        <div class="insight-grid">
+          <article>
+            <h3>Top Categories (Current Month)</h3>
+            <ul id="topCategories"></ul>
+          </article>
+          <article>
+            <h3>Spending by Family Member</h3>
+            <ul id="memberBreakdown"></ul>
+          </article>
+          <article>
+            <h3>Spending by Area</h3>
+            <ul id="areaBreakdown"></ul>
+          </article>
+          <article>
+            <h3>Recurring Expenses</h3>
+            <ul id="recurringList"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Expense History</h2>
+        <div class="toolbar">
+          <input type="month" id="filterMonth" />
+          <select id="filterEmirate">
+            <option value="">All emirates</option>
+          </select>
+          <select id="filterArea">
+            <option value="">All areas</option>
+          </select>
+          <select id="filterCategory">
+            <option value="">All categories</option>
+          </select>
+          <button id="clearFilters" type="button">Clear Filters</button>
+          <button id="exportCsv" type="button">Export CSV</button>
+          <button id="clearAllData" type="button" class="danger">Delete All Data</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Emirate</th>
+                <th>Member</th>
+                <th>Area</th>
+                <th>Category</th>
+                <th>Amount (AED)</th>
+                <th>Method</th>
+                <th>Merchant</th>
+                <th>Recurring</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="expenseTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Data stored locally on this device (browser localStorage), suitable for families in all UAE emirates.</small>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
